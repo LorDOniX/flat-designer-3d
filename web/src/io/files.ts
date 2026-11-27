@@ -69,10 +69,11 @@ export async function readImage(file: File, maxSize = 2048): Promise<string> {
   return canvas.toDataURL("image/jpeg", 0.85);
 }
 
-/** Project folder API is provided by the Vite dev/preview server (see vite.config.ts). */
+/** Project folder API is provided by the Vite dev/preview server (see vite.config.ts). The URL is relative, so the
+ *  static build (https://app.makuderovi.cz/flat-designer-3d/) gets a 404 and offers only file download/upload. */
 export async function listServerProjects(): Promise<ServerProjectInfo[] | null> {
   try {
-    const res = await fetch("/api/projects");
+    const res = await fetch("api/projects");
     if (!res.ok) return null;
     return (await res.json()).projects;
   } catch {
@@ -81,13 +82,13 @@ export async function listServerProjects(): Promise<ServerProjectInfo[] | null> 
 }
 
 export async function loadServerProject(file: string): Promise<unknown> {
-  const res = await fetch(`/api/projects/${encodeURIComponent(file)}`);
+  const res = await fetch(`api/projects/${encodeURIComponent(file)}`);
   if (!res.ok) throw new Error(await res.text());
   return res.json();
 }
 
 export async function saveServerProject(file: string, project: Project): Promise<void> {
-  const res = await fetch(`/api/projects/${encodeURIComponent(file)}`, {
+  const res = await fetch(`api/projects/${encodeURIComponent(file)}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(project, null, "\t"),

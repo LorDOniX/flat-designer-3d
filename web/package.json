@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "web",
   "private": true,
   "version": "0.0.0",
@@ -7,18 +7,22 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "upload": "npm run build && wedos-upload"
+  },
+  "wedosUpload": {
+    "remote": "/www/subdom/app/flat-designer-3d/"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
     "@types/three": "^0.187.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "wedos-upload": "github:LorDOniX/wedos-upload"
   },
   "dependencies": {
     "polygon-clipping": "^0.15.7",
     "three": "^0.187.0"
   }
 }
-

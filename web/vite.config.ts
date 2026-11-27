@@ -75,6 +75,8 @@ function projectsApi(): Plugin {
 }
 
 export default defineConfig({
+  // relative paths - the build works in any folder (https://app.makuderovi.cz/flat-designer-3d/, npm run upload)
+  base: "./",
   plugins: [projectsApi()],
   server: { port: 5173 },
   // three.js alone is ~600 kB; splitting would not help a single-page app like this.

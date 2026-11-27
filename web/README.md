@@ -54,3 +54,10 @@ ho výslovně nezvolíte jako cíl uložení.
 - `src/scene` – Three.js scéna, stavba meshů, textury, snímky/půdorys
 - `src/ui` – panely (projekt, místnosti, nábytek, vlastnosti), lišta, akce
 - `src/io` – soubory a API složky `projects`
+
+## Nasazení
+
+- `npm run upload` (ve složce `web/`) – build a nahrání `dist/` na FTP do `/www/subdom/app/flat-designer-3d/` = https://app.makuderovi.cz/flat-designer-3d/
+- balíček [`wedos-upload`](https://github.com/LorDOniX/wedos-upload), cíl v `package.json` pod klíčem `wedosUpload`, přístup na FTP v proměnných prostředí `WEDOS_FTP_HOST`, `WEDOS_FTP_USER`, `WEDOS_FTP_PASSWORD`
+- nahrávají se jen změněné soubory (stav serveru v `build-data/upload.json`, patří do gitu); `npx wedos-upload --dry-run` vypíše změny, `--full` nahraje vše
+- API složky projektů (`api/projects`, `../projects`) má jen dev/preview server, na webu se projekty ukládají a načítají jako soubory
